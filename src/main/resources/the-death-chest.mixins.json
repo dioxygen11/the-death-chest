@@ -1,0 +1,16 @@
+{
+	"required": true,
+	"package": "me.tdc.mixin",
+	"compatibilityLevel": "JAVA_21",
+	"mixins": [
+		"BlockBehaviourExplosionMixin",
+		"DeathChestHologramSaveMixin",
+		"PlayerDropEquipmentMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	},
+	"overwrites": {
+		"requireAnnotations": true
+	}
+}
