@@ -45,8 +45,10 @@
 ต้องใช้ JDK 17 หรือ build ผ่าน Docker โดยไม่ต้องลง Java:
 
 ```bash
-docker run --rm -v "$PWD":/p -w /p eclipse-temurin:17-jdk sh gradlew build --no-daemon
+docker run --rm -v "$PWD":/project -w /project eclipse-temurin:17-jdk sh gradlew build --no-daemon
 ```
+
+อย่า mount เป็น path สั้น ๆ เช่น `/p` เพราะ Loom 1.2.7 จะพังด้วย `StringIndexOutOfBoundsException`
 
 ไฟล์ที่ใช้งานคือ `build/libs/the-death-chest-3.0.0.jar` ไฟล์ที่ลงท้าย `-sources` หรือ `-dev` เอาไปใส่โฟลเดอร์ `mods` ไม่ได้
 
