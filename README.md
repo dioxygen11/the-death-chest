@@ -1,12 +1,8 @@
 # The Death Chest (Beta)
 
 > **Warning: this mod is in beta.** If there is no air near the place of death, the barrel can replace an existing block, including a chest with items in it. Back up your world before you use it.
->
-> **คำเตือน: mod นี้ยังเป็น beta** ถ้ารอบจุดตายไม่มีที่ว่าง ถังอาจวางทับบล็อกเดิม รวมถึงหีบที่มีของ ควร backup โลกก่อนใช้
 
 A server-side Fabric mod that puts your items in a protected barrel when you die, instead of dropping them on the ground.
-
-mod ฝั่ง server ที่เก็บของทั้งหมดไว้ในถังเมื่อตาย แทนการหล่นพื้น และเปิดได้เฉพาะเจ้าของ ([อ่านภาษาไทย](#ภาษาไทย))
 
 ## Features
 
@@ -54,19 +50,7 @@ You need JDK 17.
 
 The mod is written to `build/libs/`.
 
-Development notes are in [STATUS.md](STATUS.md) (Thai).
-
-## ภาษาไทย
-
-mod ฝั่ง server ที่เก็บของทั้งหมดไว้ในถังเมื่อตาย แทนการหล่นพื้น และเปิดได้เฉพาะเจ้าของ
-
-- ของในกระเป๋า เกราะ และมือซ้ายไปอยู่ในถังใกล้จุดตาย
-- คลิกถังเพื่อรับของคืนเข้าช่องเดิม
-- เปิดได้เฉพาะเจ้าของ คนอื่นทุบไม่ได้ และระเบิดไม่พัง
-- มีชื่อเจ้าของลอยเหนือถัง และเจ้าของเห็นถังเรืองแสงในระยะ 10 บล็อก
-- ไม่ทำงานเมื่อเปิด `keepInventory`
-
-**วิธีลง:** ลง Fabric Loader แล้วโหลดไฟล์ `.jar` ที่ตรงกับเวอร์ชัน Minecraft จาก [Releases](https://github.com/dioxygen11/the-death-chest/releases) ไปใส่ในโฟลเดอร์ `mods` พร้อม Fabric API ข้อจำกัดและแผนพัฒนาอยู่ใน [STATUS.md](STATUS.md)
+Development notes are in [STATUS.md](STATUS.md).
 
 ## License
 

@@ -1,63 +1,33 @@
-# The Death Chest: สถานะโปรเจกต์
+# Development status
 
-อัปเดต 31 ธ.ค. 2026 จากการอ่านโค้ด, jar และ log ที่เหลืออยู่
+Last updated 31 December 2026.
 
-- **สถานะ:** **Beta** feature หลักครบ แต่ถังอาจวางทับหีบที่มีของ ต้องแก้ก่อนถึงจะเลิกเป็น beta
-- **ทำงานที่:** ฝั่ง server (ผู้เล่นไม่ต้องลง mod)
-- **โค้ดปัจจุบันใช้กับ:** Minecraft 1.20.1 / Fabric Loader 0.16.14 ขึ้นไป / Fabric API / Java 17
+**Status:** Beta. The main features are in place, but the barrel can replace a chest that has items in it.
 
-## Feature
+## Testing
 
-- ตายแล้วของทั้งหมดถูกเก็บในถัง (barrel) ใกล้จุดตาย แทนการหล่นพื้น รวมเกราะและมือซ้าย
-- คลิกซ้ายหรือขวาที่ถังเพื่อรับของคืน กลับเข้าช่องเดิม ของที่ถืออยู่ในช่องนั้นจะหล่นออกมา
-- เปิดได้เฉพาะเจ้าของ คนอื่นทุบไม่ได้ และระเบิดไม่พัง
-- มีชื่อเจ้าของลอยเหนือถังเมื่อมีคนอยู่ใน 5 บล็อก และเจ้าของเห็นถังเรืองแสงในระยะ 10 บล็อก
-- ตกโลกหรืออยู่นอกความสูงของโลก ถังจะย้ายมาอยู่ในตำแหน่งที่ใช้ได้
-- ข้อมูลเก็บในไฟล์ของโลก ปิดเปิด server แล้วไม่หาย และถังที่หายไปจะถูกวางคืน
-- ถ้าเปิด gamerule `keepInventory` mod จะไม่ทำงาน
+- 3.0.0 loaded a world on 1.20.1
+- The current code builds in Docker (checked 31 December 2026)
+- "Loaded a world" means the game started with the mod and entered a world. Each feature was not retested one by one
 
-## ข้อจำกัดและ bug ที่พบ
+## Next steps
 
-- **ถ้ารอบจุดตายไม่มีอากาศว่างเลย ถังจะวางทับบล็อกเดิม** `canReplace` ไม่ได้เช็กชนิดบล็อก จึงอาจทับหีบที่มีของหรือ bedrock ได้
-- ไม่เก็บ XP
-- ของที่มี Curse of Vanishing ไม่หายไป เพราะ mod ข้ามขั้นตอนปกติของเกม
-- ของในช่องที่ mod อื่นเพิ่มเข้ามา (เช่น Trinkets) ไม่ถูกเก็บ
-- ถังอยู่ตลอดไปจนกว่าเจ้าของจะมารับ และทุกถังถูกตรวจทุก tick
-- ยังไม่มี config หรือคำสั่งสำหรับ admin
+1. Make `canReplace` in `DeathChestManager.java` skip blocks with a block entity and unbreakable blocks. This is needed before leaving beta
+2. Check barrels every 10 to 20 ticks instead of every tick
+3. Add a command to find barrels, experience storage and a config
 
-## ทดสอบถึงไหนแล้ว
+## Building
 
-- 3.0.0 ถูกรันบน 1.20.1 และเข้าโลกได้ในเครื่อง dev
-- โค้ดปัจจุบัน build ผ่านใน Docker (31 ธ.ค. 2026)
-- "เข้าโลกได้" หมายถึงเกมเปิดและโหลด mod ผ่าน ยังไม่ได้ทดสอบทีละ feature ซ้ำในรอบนี้
-
-## ไฟล์ jar (อยู่ในหน้า Releases)
-
-| Release | Minecraft | Loader | Java | หมายเหตุ |
-|---|---|---|---|---|
-| `v3.0.0-mc1.20.1` | 1.20.1 | ≥0.16.14 | 17 | **ตัวล่าสุด** |
-| `v2.0.0-mc1.20.1` | 1.20.1 | ≥0.16.14 | 17 | โค้ดเหมือน 3.0.0 ต่างแค่เลขเวอร์ชัน |
-
-3.0.1 เคย build ไม่จบ แต่ซอร์สเหมือน 3.0.0 จึงไม่มีอะไรหาย โค้ดสำหรับ 1.21.11 อยู่ใน commit `5f58ef7` แต่ไม่มี jar เหลือ
-
-## กลับมาพัฒนาต่อ
-
-ต้องใช้ JDK 17 หรือ build ผ่าน Docker โดยไม่ต้องลง Java:
+You need JDK 17. To build without installing Java, use Docker:
 
 ```bash
 docker run --rm -v "$PWD":/project -w /project eclipse-temurin:17-jdk sh gradlew build --no-daemon
 ```
 
-อย่า mount เป็น path สั้น ๆ เช่น `/p` เพราะ Loom 1.2.7 จะพังด้วย `StringIndexOutOfBoundsException`
+The mod is written to `build/libs/`. Files ending in `-sources.jar` are not for the `mods` folder.
 
-ไฟล์ที่ใช้งานคือ `build/libs/the-death-chest-3.0.0.jar` ไฟล์ที่ลงท้าย `-sources` หรือ `-dev` เอาไปใส่โฟลเดอร์ `mods` ไม่ได้
+The Minecraft, loader, Fabric API and mod versions are set in `gradle.properties`. Keep `depends` in `src/main/resources/fabric.mod.json` in line with them.
 
-เปลี่ยนเวอร์ชัน Minecraft, loader, Fabric API และเลข mod ได้ที่ `gradle.properties` และต้องแก้ `depends` ใน `src/main/resources/fabric.mod.json` ให้ตรงกัน
+Do not build from a very short path such as `/p`. Loom 1.2.7 fails there with `StringIndexOutOfBoundsException`.
 
-`gradle.properties` เดิมชี้ `org.gradle.java.home` ไปที่ path ของ Windows ซึ่งใช้บน Linux ไม่ได้ จึงเอาบรรทัดนั้นออกแล้ว (31 ธ.ค. 2026)
-
-## สิ่งที่ควรทำต่อ
-
-1. ให้ `canReplace` ข้ามบล็อกที่มี block entity และบล็อกที่ทุบไม่ได้
-2. ตรวจถังทุก 10–20 tick แทนทุก tick
-3. เพิ่มคำสั่งดูตำแหน่งถัง, การเก็บ XP และ config
+The code for Minecraft 1.21.11 is in the commit "Load death chest in integrated server". No jar of it was kept.
