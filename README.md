@@ -1,4 +1,8 @@
-# The Death Chest
+# The Death Chest (Beta)
+
+> **Warning: this mod is in beta.** If there is no air near the place of death, the barrel can replace an existing block, including a chest with items in it. Back up your world before you use it.
+>
+> **คำเตือน: mod นี้ยังเป็น beta** ถ้ารอบจุดตายไม่มีที่ว่าง ถังอาจวางทับบล็อกเดิม รวมถึงหีบที่มีของ ควร backup โลกก่อนใช้
 
 A server-side Fabric mod that puts your items in a protected barrel when you die, instead of dropping them on the ground.
 
@@ -19,7 +23,7 @@ mod ฝั่ง server ที่เก็บของทั้งหมดไ�
 
 | Version | Minecraft | Fabric Loader | Fabric API | Java |
 |---|---|---|---|---|
-| [3.0.0](https://github.com/dioxygen11/the-death-chest/releases/tag/v3.0.0-mc1.20.1) (latest) | 1.20.1 | 0.16.14 or newer | Required | 17 or newer |
+| [3.0.0](https://github.com/dioxygen11/the-death-chest/releases/tag/v3.0.0-mc1.20.1) (latest beta) | 1.20.1 | 0.16.14 or newer | Required | 17 or newer |
 | [2.0.0](https://github.com/dioxygen11/the-death-chest/releases/tag/v2.0.0-mc1.20.1) | 1.20.1 | 0.16.14 or newer | Required | 17 or newer |
 
 Pick the file that matches your Minecraft version. See [CHANGELOG.md](CHANGELOG.md) for what changed.
@@ -66,4 +70,4 @@ mod ฝั่ง server ที่เก็บของทั้งหมดไ�
 
 ## License
 
-[CC0 1.0](LICENSE)
+[MIT](LICENSE)
