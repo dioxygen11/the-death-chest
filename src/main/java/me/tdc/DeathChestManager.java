@@ -1,6 +1,10 @@
 package me.tdc;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.GlobalPos;
+import me.tdc.mixin.BlockDisplayAccessor;
+import me.tdc.mixin.DisplayAccessor;
+import me.tdc.mixin.TextDisplayAccessor;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.game.ClientboundAddEntityPacket;
 import net.minecraft.network.protocol.game.ClientboundRemoveEntitiesPacket;
@@ -13,7 +17,6 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Display;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
@@ -24,7 +27,6 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.util.Brightness;
-import net.minecraft.core.GlobalPos;
 
 import java.util.ArrayList;
 import java.util.HashSet;
@@ -187,7 +189,7 @@ public final class DeathChestManager {
 		level.setBlockAndUpdate(pos, Blocks.AIR.defaultBlockState());
 		saveDeathChestData(level.getServer());
 		player.displayClientMessage(Component.literal("Death chest restored."), true);
-		return InteractionResult.SUCCESS_SERVER;
+		return InteractionResult.SUCCESS;
 	}
 
 	private static void restoreItems(ServerPlayer player, DeathChestEntry entry) {
@@ -244,14 +246,14 @@ public final class DeathChestManager {
 				entry.ownerName(),
 				entry.pos(),
 				safePos,
-				entry.dimension().identifier()
+				entry.dimension().location()
 		);
 		return relocated;
 	}
 
 	private static BlockPos clampToWorld(ServerLevel level, BlockPos pos) {
-		int minY = level.getMinY();
-		int maxY = level.getMaxY() - 1;
+		int minY = level.getMinBuildHeight();
+		int maxY = level.getMaxBuildHeight() - 1;
 		int y = pos.getY();
 		if (y < minY) {
 			y = Math.min(minY + 1, maxY);
@@ -262,7 +264,7 @@ public final class DeathChestManager {
 	}
 
 	private static void saveDeathChestData(MinecraftServer server) {
-		server.overworld().getDataStorage().saveAndJoin();
+		server.overworld().getDataStorage().save();
 	}
 
 	private static BlockPos findAirPlacement(ServerLevel level, BlockPos origin, DeathChestData data) {
@@ -378,7 +380,7 @@ public final class DeathChestManager {
 
 		Display.TextDisplay hologram = HOLOGRAMS.get(entry.globalPos());
 		if (hologram == null || hologram.isRemoved() || hologram.level() != level) {
-			hologram = EntityType.TEXT_DISPLAY.create(level, EntitySpawnReason.EVENT);
+			hologram = EntityType.TEXT_DISPLAY.create(level);
 			if (hologram == null) {
 				return;
 			}
@@ -400,15 +402,17 @@ public final class DeathChestManager {
 	}
 
 	private static void configureHologram(Display.TextDisplay hologram, DeathChestEntry entry) {
-		hologram.setText(Component.literal(entry.ownerName()));
-		hologram.setBillboardConstraints(Display.BillboardConstraints.CENTER);
-		hologram.setBrightnessOverride(Brightness.FULL_BRIGHT);
-		hologram.setViewRange(HOLOGRAM_VIEW_RANGE);
-		hologram.setShadowRadius(0.0F);
-		hologram.setShadowStrength(0.0F);
-		hologram.setLineWidth(HOLOGRAM_LINE_WIDTH);
-		hologram.setBackgroundColor(0x60000000);
-		hologram.setFlags(Display.TextDisplay.FLAG_SHADOW);
+		TextDisplayAccessor textDisplay = (TextDisplayAccessor) hologram;
+		DisplayAccessor display = (DisplayAccessor) hologram;
+		textDisplay.tdc$setText(Component.literal(entry.ownerName()));
+		display.tdc$setBillboardConstraints(Display.BillboardConstraints.CENTER);
+		display.tdc$setBrightnessOverride(Brightness.FULL_BRIGHT);
+		display.tdc$setViewRange(HOLOGRAM_VIEW_RANGE);
+		display.tdc$setShadowRadius(0.0F);
+		display.tdc$setShadowStrength(0.0F);
+		textDisplay.tdc$setLineWidth(HOLOGRAM_LINE_WIDTH);
+		textDisplay.tdc$setBackgroundColor(0x60000000);
+		textDisplay.tdc$setFlags(Display.TextDisplay.FLAG_SHADOW);
 		hologram.setNoGravity(true);
 		moveHologram(hologram, entry.pos());
 	}
@@ -447,7 +451,7 @@ public final class DeathChestManager {
 		}
 
 		if (glow == null || glow.isRemoved() || glow.level() != level) {
-			glow = EntityType.BLOCK_DISPLAY.create(level, EntitySpawnReason.EVENT);
+			glow = EntityType.BLOCK_DISPLAY.create(level);
 			if (glow == null) {
 				return;
 			}
@@ -462,15 +466,17 @@ public final class DeathChestManager {
 
 	private static ServerPlayer findOwner(ServerLevel level, DeathChestEntry entry) {
 		List<ServerPlayer> owners = level.getPlayers(player -> player.getUUID().equals(entry.owner()));
-		return owners.isEmpty() ? null : owners.getFirst();
+		return owners.isEmpty() ? null : owners.get(0);
 	}
 
 	private static void configureOwnerGlow(Display.BlockDisplay glow, BlockPos pos) {
-		glow.setBlockState(Blocks.BARREL.defaultBlockState());
-		glow.setBrightnessOverride(Brightness.FULL_BRIGHT);
-		glow.setViewRange(GLOW_VIEW_RANGE);
-		glow.setShadowRadius(0.0F);
-		glow.setShadowStrength(0.0F);
+		BlockDisplayAccessor blockDisplay = (BlockDisplayAccessor) glow;
+		DisplayAccessor display = (DisplayAccessor) glow;
+		blockDisplay.tdc$setBlockState(Blocks.BARREL.defaultBlockState());
+		display.tdc$setBrightnessOverride(Brightness.FULL_BRIGHT);
+		display.tdc$setViewRange(GLOW_VIEW_RANGE);
+		display.tdc$setShadowRadius(0.0F);
+		display.tdc$setShadowStrength(0.0F);
 		glow.setGlowingTag(true);
 		glow.setInvisible(true);
 		glow.setNoGravity(true);
