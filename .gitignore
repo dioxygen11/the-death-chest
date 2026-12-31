@@ -7,7 +7,7 @@ classes/
 caches/
 daemon/
 native/
-wrapper/
+/wrapper/
 .tmp/
 
 # eclipse
